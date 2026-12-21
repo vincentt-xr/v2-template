@@ -1,8 +1,9 @@
 # Mobile XR acceptance harness
 
-Run this on a physical phone through `pnpm preview`. Start the development shell
-with `VITE_MOBILE_XR_ACCEPTANCE_HARNESS=true`. Like every `VITE_*` switch it is
-dev-only: `pnpm build` never reads it, so a built or published app never mounts
+Run this on a physical phone that loads `pnpm dev` over your own network or tunnel
+(start it with `HOST=0.0.0.0` and open the network address it prints). Start it with
+`VITE_MOBILE_XR_ACCEPTANCE_HARNESS=true`. A test link cannot show the panel: like every
+`VITE_*` switch it is dev-only: `pnpm build` never reads it, so a built or published app never mounts
 the panel. It exposes a **Mobile XR acceptance**
 panel beside the real media-source switcher. The panel captures the active XR
 canvas using the same `capture.ts` hooks that a creator uses in a scene; it is
