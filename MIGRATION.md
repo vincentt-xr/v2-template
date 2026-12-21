@@ -5,6 +5,12 @@ Per release tag, newest first. Read by the platform's own version surface
 outdated`. Accurate or absent — never speculative. `required: false` is the
 authored "no action required," not silence.
 
+## 1.16.1
+required: false
+CLI 0.29.3 or later, as for 1.16.0. The template moves to SDK `2.0.0-alpha.23` on runtime `2026.11.17`.
+- SDK `2.0.0-alpha.23` is additive: three stock screens (capture and share, splash, instructions). An app shows them only where it renders them; taking a photo stays custom code calling `useCapture().takePhoto` from a tap. App code that uses none of them does nothing.
+- `@vincentt-xr/runtime` moves from `2026.11.14` to `2026.11.17`. An upgrade carries the new pins through the package manifest.
+
 ## 1.16.0
 required: false
 Update the CLI to 0.29.3 or later first; older CLIs refuse runtime `2026.11.14`. The template moves to SDK `2.0.0-alpha.22` on that runtime.
