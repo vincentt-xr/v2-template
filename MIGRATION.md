@@ -7,12 +7,12 @@ authored "no action required," not silence.
 
 ## 1.17.0
 required: false
-Update the CLI to 0.30.1 or later first; older CLIs refuse runtime `2026.11.17`. The template moves to SDK `2.0.0-alpha.23` and harness `3.7.0` on that runtime, and the laptop tunnel preview is retired.
+Update the CLI to 0.31.0 or later first; older CLIs refuse runtime `2026.11.17`. The template moves to SDK `2.0.0-alpha.23` and harness `3.7.0` on that runtime, and the laptop tunnel preview is retired.
 - `pnpm preview` is retired: it prints where to go instead. To see the app on a phone, run `vincentt build`, then `vincentt test-link`, or open the project in the console. `AGENTS.md` and the starter's preview sections now say the same.
 - SDK `2.0.0-alpha.23` is additive: three stock screens (capture and share, splash, instructions). An app shows them only where it renders them; taking a photo stays custom code calling `useCapture().takePhoto` from a tap. App code that uses none of them does nothing.
 - Harness `3.7.0` drops the relay-era `relayUrl` prop. An app that never passed it does nothing.
 - `@vincentt-xr/runtime` moves from `2026.11.14` to `2026.11.17`. An upgrade carries the new pins through the package manifest.
-- Smoke Build now installs CLI 0.30.1; the workflow is not replaced by an upgrade, so a project whose CI installs an older CLI must raise that pin.
+- Smoke Build now installs CLI 0.31.0; the workflow is not replaced by an upgrade, so a project whose CI installs an older CLI must raise that pin.
 
 ## 1.16.0
 required: false
