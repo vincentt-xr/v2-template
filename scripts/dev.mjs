@@ -29,8 +29,7 @@
  *
  * Loopback only by default. Set `HOST=0.0.0.0` (or a LAN address) to listen on
  * one explicit address instead, e.g. to open the dev page from a phone on the
- * same network. `pnpm preview` does not need that: the CLI tunnels to this
- * machine's loopback.
+ * same network.
  */
 import fs from "node:fs/promises";
 import { readFileSync } from "node:fs";
@@ -181,7 +180,7 @@ function listen(address) {
 /** One line for the developer-facing path, plus the sign-in / binding hint when it is missing. */
 function platformNote() {
   const lines = [
-    "  for your own checks only — the developer sees the app through `pnpm preview` (console page)",
+    "  for your own checks only — to see it on a phone, run `vincentt build`, then `vincentt test-link`, or open the console page",
   ];
   try {
     const home = os.homedir();
