@@ -27,11 +27,11 @@ importers:
         specifier: ^0.3.2
         version: 0.3.2
       '@vincentt-xr/harness':
-        specifier: ^3.6.1
-        version: 3.6.1(react@18.3.1)
+        specifier: ^3.7.0
+        version: 3.7.0(react@18.3.1)
       '@vincentt-xr/runtime':
-        specifier: 2026.11.14
-        version: 2026.11.14
+        specifier: 2026.11.17
+        version: 2026.11.17
       '@vincentt-xr/sdk':
         specifier: 2.0.0-alpha.23
         version: 2.0.0-alpha.23(@mediapipe/tasks-vision@0.10.35)(@react-three/drei@9.105.6(@react-three/fiber@8.18.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0))(@types/react@18.3.5)(@types/three@0.173.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0))(@react-three/fiber@8.18.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0))(onnxruntime-web@1.29.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0)
@@ -1184,16 +1184,16 @@ packages:
   '@vincentt-xr/analytics@0.3.2':
     resolution: {integrity: sha512-QdhVg0jtqieAsMRA87WMOx7dPSS98cBsolY/VT5tHCPy+cRrCDiUTvuyChNvNTh8mKjc3T1EuV++gUFrIQHFfQ==}
 
-  '@vincentt-xr/harness@3.6.1':
-    resolution: {integrity: sha512-kkdmoy+BEC7BGs1p0jf9fubMOTq53CVSo9prqi4SUpTVdIrZFojXMF2zCWNKKVnQrhJWzbFA4G+TMKt/G+66ig==}
+  '@vincentt-xr/harness@3.7.0':
+    resolution: {integrity: sha512-oK01wqTwbFSTUcT+unOWjS8e5mn1CjNr6AAe6zN8FmQ2TIRzEJ8aYBG81mx+zI6N4w2TaMOH+yqV0CafNoHFOA==}
     peerDependencies:
       react: ^18.2.0
     peerDependenciesMeta:
       react:
         optional: true
 
-  '@vincentt-xr/runtime@2026.11.14':
-    resolution: {integrity: sha512-QFBBkZwVw7jWLOspqWZmFVY4kuGK9Ibct7JXNQ65NB9JdRkLHpmXCsZTiEFgbH0KUXMPQw9Tq+7nehd8pWXd2Q==}
+  '@vincentt-xr/runtime@2026.11.17':
+    resolution: {integrity: sha512-dYaoVUcqa5B8I/QxpNxpBuXaOckEuW/aYKY1vBl5DOniBNmt4OVfuSlCqRlcP9OHAC3cu+9FQoVeBEfOJUR58w==}
 
   '@vincentt-xr/sdk@2.0.0-alpha.23':
     resolution: {integrity: sha512-3s3AFD/I2yoxtRciazLDRiQZl0jZ3HLkSoCLEMuUY9Kf7wD+ZfcXurDsfLl81PqUX0+AHQlKq0irsPxtzw8Kkw==}
@@ -4118,14 +4118,14 @@ snapshots:
 
   '@vincentt-xr/analytics@0.3.2': {}
 
-  '@vincentt-xr/harness@3.6.1(react@18.3.1)':
+  '@vincentt-xr/harness@3.7.0(react@18.3.1)':
     dependencies:
       html-to-image: 1.11.13
       qrcode: 1.5.4
     optionalDependencies:
       react: 18.3.1
 
-  '@vincentt-xr/runtime@2026.11.14': {}
+  '@vincentt-xr/runtime@2026.11.17': {}
 
   '@vincentt-xr/sdk@2.0.0-alpha.23(@mediapipe/tasks-vision@0.10.35)(@react-three/drei@9.105.6(@react-three/fiber@8.18.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0))(@types/react@18.3.5)(@types/three@0.173.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0))(@react-three/fiber@8.18.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0))(onnxruntime-web@1.29.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.173.0)':
     dependencies:
