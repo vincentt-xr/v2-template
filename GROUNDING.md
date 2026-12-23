@@ -158,6 +158,15 @@ smallest architecture that matches the scene:
   `SequentialRenderPasses`, and `SceneObjectRenderer`; do not introduce render
   groups for a fixed two-mesh scene.
 
+The starting scene has two `<RenderGroup>`s, from `src/vincentt/RenderGroup.tsx`.
+Each group is drawn over the ones written before it, however near their parts
+are, so a title in `2D Foreground` covers a model in `3D Scene`. Put new parts
+inside a group, and change what is in front by moving a group. The visual editor
+lists groups as layers. Leave that file as it is: with other code in it the
+editor no longer changes groups. Do not add a `SequentialRenderPasses` of your
+own beside them. A light shines on every group, or only on its own with
+`userData={{ lights: "group" }}`.
+
 Use React state for values the user must see or that determine React structure:
 phase, selected asset, score, visibility, and serialized scene data. Keep
 per-frame counters, smoothed landmarks, object references, cooldowns, and
