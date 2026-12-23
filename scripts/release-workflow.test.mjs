@@ -54,3 +54,28 @@ test('the promote is gated before `latest` moves, and the dispatch ref must be t
   expect(yaml).toMatch(/REF_TYPE"\s*!=\s*"tag"/);
   expect(yaml).toMatch(/REF_NAME"\s*!=\s*"\$INPUT_REF"/);
 });
+
+test('the checkout keeps no credential, and only the `latest` move is given one', () => {
+  expect(step('Checkout')).toContain('persist-credentials: false');
+  const move = step('Move `latest`');
+  expect(move).toContain('GH_TOKEN: ${{ github.token }}');
+  expect(move).toContain('GIT_CONFIG_VALUE_0=');
+  expect(yaml.match(/github\.token|secrets\.GITHUB_TOKEN/g)).toHaveLength(1);
+});
+
+test('installs run no dependency lifecycle scripts', () => {
+  expect(step('Install (frozen lockfile)')).toContain('--ignore-scripts');
+  expect(step('Install the Vincentt CLI')).toContain('--ignore-scripts');
+});
+
+// Named, not globbed: this test ships into scaffolded projects, whose own
+// workflows are not ours to judge.
+test('the template workflows pin every third-party action to a commit', () => {
+  const loose = ['release', 'release-row', 'release-pointer', 'smoke-build', 'tag-guard'].flatMap((name) =>
+    [...readFileSync(path.join(REPO, `.github/workflows/${name}.yml`), 'utf8').matchAll(/^\s*(?:-\s+)?uses:\s*(.+)$/gm)]
+      .map((m) => m[1].trim())
+      .filter((u) => !/^(actions\/|\.\/)/.test(u) && !/^[^@\s]+@[0-9a-f]{40}\s+#\s*v\d/.test(u))
+      .map((u) => `${name}.yml: ${u}`),
+  );
+  expect(loose).toEqual([]);
+});
