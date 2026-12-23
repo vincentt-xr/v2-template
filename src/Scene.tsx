@@ -10,14 +10,14 @@
 // itself the error. Disabling at the config keeps the suppression true in both
 // states.
 import { ScreenSpaceUI, ScreenText } from "@vincentt-xr/sdk";
+import { FaceTracker } from "@vincentt-xr/sdk/tracking";
 
-import { FaceBoundingBox } from "./FaceBoundingBox";
 import { FooterHud } from "./FooterHud";
 import { settings } from "./settings";
 
 export const Scene = () => (
   <>
-    <FaceBoundingBox />
+    <FaceTracker />
     <FooterHud />
     <ScreenSpaceUI>
       {/* Placement stays an object in the tag: the editor reads Position, Size and Rotation only from here. */}

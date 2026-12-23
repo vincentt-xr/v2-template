@@ -629,17 +629,18 @@ experience triggers itself.
 
 ### Tracking bounding boxes — from `src/FaceBoundingBox.tsx` and `src/HandBoundingBox.tsx`
 
-The starter includes two reusable screen-space components. **The starting scene
-runs face tracking only: hands are off by default.** `src/Scene.tsx` mounts
-`<FaceBoundingBox />`; `src/HandBoundingBox.tsx` ships in the project but is not
-mounted.
+The starter includes two reusable screen-space components. Both ship in the
+project and **neither is mounted**. The starting scene runs face tracking only,
+through an empty `<FaceTracker />` in `src/Scene.tsx`: it draws nothing until
+something is placed inside it (see "Face" below), and the visual editor lists it
+as a layer. Remove it when the scene does not need a face.
 
-To add hands, add this import and this one line to `src/Scene.tsx`:
+To draw a box, add its import and one line to `src/Scene.tsx`:
 
 ```tsx
-import { HandBoundingBox } from "./HandBoundingBox";
+import { FaceBoundingBox } from "./FaceBoundingBox";
 
-<HandBoundingBox />;
+<FaceBoundingBox />;
 ```
 
 Add hands only when the scene needs them. Each tracker adds its own model
