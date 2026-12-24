@@ -158,6 +158,15 @@ smallest architecture that matches the scene:
   `SequentialRenderPasses`, and `SceneObjectRenderer`; do not introduce render
   groups for a fixed two-mesh scene.
 
+The starting scene has two `<RenderGroup>`s, from `src/vincentt/RenderGroup.tsx`.
+Each group is drawn over the ones written before it, however near their parts
+are, so a title in `2D Foreground` covers a model in `3D Scene`. Put new parts
+inside a group, and change what is in front by moving a group. The visual editor
+lists groups as layers. Leave that file as it is: with other code in it the
+editor no longer changes groups. Do not add a `SequentialRenderPasses` of your
+own beside them. A light shines on every group, or only on its own with
+`userData={{ lights: "group" }}`.
+
 Use React state for values the user must see or that determine React structure:
 phase, selected asset, score, visibility, and serialized scene data. Keep
 per-frame counters, smoothed landmarks, object references, cooldowns, and
@@ -629,17 +638,18 @@ experience triggers itself.
 
 ### Tracking bounding boxes — from `src/FaceBoundingBox.tsx` and `src/HandBoundingBox.tsx`
 
-The starter includes two reusable screen-space components. **The starting scene
-runs face tracking only: hands are off by default.** `src/Scene.tsx` mounts
-`<FaceBoundingBox />`; `src/HandBoundingBox.tsx` ships in the project but is not
-mounted.
+The starter includes two reusable screen-space components. Both ship in the
+project and **neither is mounted**. The starting scene runs face tracking only,
+through an empty `<FaceTracker />` in `src/Scene.tsx`: it draws nothing until
+something is placed inside it (see "Face" below), and the visual editor lists it
+as a layer. Remove it when the scene does not need a face.
 
-To add hands, add this import and this one line to `src/Scene.tsx`:
+To draw a box, add its import and one line to `src/Scene.tsx`:
 
 ```tsx
-import { HandBoundingBox } from "./HandBoundingBox";
+import { FaceBoundingBox } from "./FaceBoundingBox";
 
-<HandBoundingBox />;
+<FaceBoundingBox />;
 ```
 
 Add hands only when the scene needs them. Each tracker adds its own model

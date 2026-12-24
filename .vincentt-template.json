@@ -42,6 +42,7 @@
     "src/FooterHud.tsx",
     "src/HandBoundingBox.tsx",
     "src/frame.config.ts",
-    "src/settings.ts"
+    "src/settings.ts",
+    "src/vincentt/RenderGroup.tsx"
   ]
 }

@@ -15,8 +15,11 @@ import {
   Scenes,
   Scene,
   ThemeProvider,
+  RenderGroupLayer,
+  EXTERNAL_BACKGROUND_RENDER_LAYER,
 } from "@vincentt-xr/sdk";
 import {
+  useXRCameraTexture,
   useXRContext,
   useXRError,
   useXRPipelineSnapshot,
@@ -25,6 +28,7 @@ import {
 import { mountViewerBeacon, reportSession } from "@vincentt-xr/analytics";
 import { openConsoleChannel } from "@vincentt-xr/harness";
 import { PerspectiveCamera } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
 
 import { Scene as StartScene } from "./Scene";
 import { settings } from "./settings";
@@ -260,6 +264,28 @@ const CameraError = () => {
   );
 };
 
+/**
+ * The camera picture, on a layer of its own: a Background in the scene draws over
+ * it and under everything else. Reading the texture draws this again when the
+ * first camera frame arrives and after a change of source, which is when
+ * `VideoBackground` mounts the mesh that has to join the layer.
+ */
+const CameraPicture = () => {
+  useXRCameraTexture();
+  useFrame(({ camera }) => {
+    camera.layers.enable(EXTERNAL_BACKGROUND_RENDER_LAYER);
+  }, -1000);
+  return (
+    <RenderGroupLayer layer={EXTERNAL_BACKGROUND_RENDER_LAYER}>
+      <VideoBackground
+        segmentationMask={undefined}
+        customBackground="#6366f1"
+        renderOrder={-999}
+      />
+    </RenderGroupLayer>
+  );
+};
+
 export const Shell = () => {
   const ready = useXRReady();
   const xrError = useXRError();
@@ -407,11 +433,7 @@ export const Shell = () => {
       >
         <MediaSourceBinder onSourceSelected={setSelected} />
         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={45} />
-        <VideoBackground
-          segmentationMask={undefined}
-          customBackground="#6366f1"
-          renderOrder={-999}
-        />
+        <CameraPicture />
         <ambientLight intensity={1} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
         <Scenes current={scene}>
