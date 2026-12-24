@@ -1,0 +1,10 @@
+name: Lint proof
+on:
+  workflow_dispatch:
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo one
+        echo two
