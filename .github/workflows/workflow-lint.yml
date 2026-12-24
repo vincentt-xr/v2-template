@@ -1,0 +1,48 @@
+# Its own file, not a job in ci.yml: a ci.yml that does not parse runs no jobs.
+name: Workflow lint
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-lint-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  actionlint:
+    # This file ships into every scaffolded project; it is only for this repo.
+    if: github.repository == 'vincentt-xr/v2-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install actionlint
+        env:
+          VERSION: "1.7.12"
+          SHA256_AMD64: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          SHA256_ARM64: 325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            x86_64) arch=amd64 sum="$SHA256_AMD64" ;;
+            aarch64 | arm64) arch=arm64 sum="$SHA256_ARM64" ;;
+            *) echo "::error::no pinned actionlint for $(uname -m)"; exit 1 ;;
+          esac
+          file="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -fsSL --retry 3 -o "$file" \
+            "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/actionlint_${VERSION}_linux_${arch}.tar.gz"
+          echo "${sum}  ${file}" | sha256sum -c -
+          tar -xzf "$file" -C "$RUNNER_TEMP" actionlint
+
+      # Workflow errors only: shellcheck style notes on the inline scripts would
+      # fail files that run correctly.
+      - name: Lint workflow files
+        run: '"$RUNNER_TEMP/actionlint" -color -shellcheck= -pyflakes='
