@@ -140,7 +140,7 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Install the Vincentt CLI
-        run: npm install --global --ignore-scripts @vincentt-xr/cli@0.31.0
+        run: npm install --global --ignore-scripts @vincentt-xr/cli@0.31.1
 
       - name: Build
         run: pnpm build

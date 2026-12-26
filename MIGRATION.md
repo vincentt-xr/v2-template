@@ -5,6 +5,14 @@ Per release tag, newest first. Read by the platform's own version surface
 outdated`. Accurate or absent — never speculative. `required: false` is the
 authored "no action required," not silence.
 
+## 1.18.0
+required: false
+Update the CLI to 0.31.1 or later first; older CLIs refuse runtime `2026.11.20`. The template moves to SDK `2.0.0-alpha.24` on that runtime.
+- SDK `2.0.0-alpha.24` is additive: it adds the editor kit, render groups and a tracker list. App code that uses none of them does nothing.
+- New projects start with an empty Face Tracker, the camera picture on its own layer, and a 3D Scene and a 2D Foreground render group, so the visual editor can list, move and add to them. An upgraded project keeps its own scenes.
+- `@vincentt-xr/runtime` moves from `2026.11.17` to `2026.11.20`. An upgrade carries the new pins through the package manifest.
+- Smoke Build now installs CLI 0.31.1; the workflow is not replaced by an upgrade, so a project whose CI installs an older CLI must raise that pin.
+
 ## 1.17.0
 required: false
 Update the CLI to 0.31.0 or later first; older CLIs refuse runtime `2026.11.17`. The template moves to SDK `2.0.0-alpha.23` on that runtime, and the laptop tunnel preview is retired.
