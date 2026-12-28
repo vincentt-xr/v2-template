@@ -677,10 +677,12 @@ use tracker contexts.
 
 ### Footer HUD — from `src/FooterHud.tsx`
 
-Use `<FooterHud />` for the small HTML footer. It uses Drei's R3F `<Html>`
-bridge, spans the full canvas width at the bottom edge, respects the device
-safe area, uses subtle entrance/shimmer motion, and lets camera gestures pass
-through.
+Use `<FooterHud />` for the small HTML footer. It is in the
+SDK's `<PageLayer>`, spans the full canvas width at the bottom edge, respects
+the device safe area, uses subtle entrance/shimmer motion, and lets camera
+gestures pass through. Its look is in Tailwind classes: change them, or hide the whole bar by
+the eye of "Footer" in the editor. To take it out, delete `<FooterHud />`
+from `src/Scene.tsx`.
 
 ### `useGestureHold({ gesture, holdMs, armDelayMs, enabled, onTrigger })` — hold-to-trigger (from `src/gesture.ts`)
 
