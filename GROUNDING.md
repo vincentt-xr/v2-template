@@ -5,8 +5,8 @@ shaped and where a scene goes, the SDK parts and template helpers a scene is mad
 and hand tracking, assets, what fails on phones, and publishing. Each `##` section below is also
 served on its own as a guide topic.
 
-The template's own helpers (capture, gesture-hold, HTML overlays, sprite-sheet animation) live in
-this project's `src/`. The full SDK component and hook reference ships inside the SDK package, at
+The template's own helpers (capture, gesture-hold, QR codes, sprite sheets in 3D) live in
+this project's `src/`; everything else a scene is made of comes from the SDK. The full SDK component and hook reference ships inside the SDK package, at
 `node_modules/@vincentt-xr/sdk/GROUNDING.md`; "Getting started" says when to read it, and "Face,
 world and image tracking" condenses its tracking parts for a reader who cannot open it.
 
@@ -54,90 +54,31 @@ migration guide). Reach for those when the grounding reference is too terse.
 
 ### SDK version
 
-This template targets `@vincentt-xr/sdk` **`2.0.0-alpha.17`**. Sections
-marked **(alpha.8)** describe APIs that arrived in that version: holistic
-tracking, iris tracking, the coordinate-space toolkit, reusable gesture
-detection and the `PersonCutout` edge controls. A project still pinned to an
-older SDK fails those imports with "no exported member"; check
-`node_modules/@vincentt-xr/sdk/package.json`, and use the older path named next
-to each one until the pin moves. When the version changes, re-check the
-installed SDK grounding and update examples against the installed package rather
-than assuming older component behavior.
+`package.json` pins the exact `@vincentt-xr/sdk` version, and this guide is written for that
+version. `node_modules/@vincentt-xr/sdk/package.json` says what is installed. Where this file and
+the installed SDK grounding disagree, the installed grounding is right.
 
-Sections marked **(alpha.9)** describe APIs that arrived in `2.0.0-alpha.9`:
-two new doors (`/instructions` and `/particles`), the hand rig and hand try-on,
-touch objects, body triggers, makeup, face swap, liquify, face characters and
-head accessories. Some are **experimental** (`Faceless`, `HairLock`,
-`WristAttachment`, `ForearmOccluder`, and liquify's hands in front): their props
-may change in a later alpha, and the SDK grounding marks them.
+A project made from an older template can be on an older SDK, where a newer part fails with "no
+exported member". What arrived when, for such a project:
 
-Sections marked **(alpha.10)** describe APIs that arrived in `2.0.0-alpha.10`:
-the body avatar and body occlusion (`BodyRig`, `BodyOccluder`,
-`BodyAttachment`, `useBodyDepthTexture`), two people with stable ids
-(`numBodies`, `getBodies`, `useBodyIds`, per-person masks with
-`useBodyMaskTexture`), nail polish (`HandNails`), hand effects (`HandEffect`),
-SDK-hosted rig models (`sdkModelAsset`) and stable wristwear. Nothing from
-alpha.9 changed meaning, so alpha.9 scenes keep working.
+| Since      | Parts                                                                                                                                                                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alpha.8`  | `HolisticTracker`, `useIrisTracking`, `IrisEffect`, `LipEffect`, `useGesture`, `GestureListener`, `PersonCutout`, the coordinate-space helpers                                                                                                          |
+| `alpha.9`  | the `/instructions` and `/particles` doors, the hand rig and hand try-on, `HandTouch`, `BodyTrigger`, makeup, face swap, `FaceLiquify`, face characters, `HeadAttachment`, `Earrings`, `Necklace`. Left and right became the person's own side everywhere |
+| `alpha.10` | `BodyRig`, `BodyOccluder`, `BodyAttachment`, two people with stable ids, `HandNails`, `HandEffect`                                                                                                                                                      |
+| `alpha.11` | helpers that put a tracked point into a screen element's transform (`normalizedToTransform2DPixels` and its family)                                                                                                                                     |
+| `alpha.17` | `Scenes`, `Scene`                                                                                                                                                                                                                                       |
+| `alpha.18` | `ThemeProvider`, the editable components                                                                                                                                                                                                                |
+| `alpha.19` | `Light`                                                                                                                                                                                                                                                 |
+| `alpha.20` | `goToScene`, and `Button` that opens a link or a scene                                                                                                                                                                                                  |
+| `alpha.23` | `SplashScreen`, `IntroScreen`, `CaptureShareScreen`, `useCapture`, `useShare`                                                                                                                                                                           |
+| `alpha.24` | `RenderGroup`, `EdgePin`, `EnvironmentLight`, `LightAim`, `MaterialPicture`                                                                                                                                                                             |
+| `alpha.25` | `Interaction`, `PageLayer`, `PostEffects`, `Particles`, `ImageSequence`, `ScreenGroup`, `ImageTarget`                                                                                                                                                   |
+| `alpha.26` | `motion` on models, texts, pictures, shapes and groups                                                                                                                                                                                                  |
 
-Sections marked **(alpha.11)** describe APIs that arrived in `2.0.0-alpha.11`:
-helpers that put a tracked point or a viewport-pixel size into a `ScreenShape`,
-`ScreenText` or `ScreenImage` transform (`normalizedToTransform2DPixels`,
-`transform2DPixelsToNormalized`, `viewportSizeToTransform2DPixels`,
-`screenTransform2DScale`). It also lets the console's visual editor show an
-unsaved colour on `ScreenText` and `TextLabel` at once, and preview the app on
-platform footage; neither needs app code. Nothing from alpha.10 changed meaning.
-
-`2.0.0-alpha.12` adds no API. The console's visual editor now also shows an
-unsaved font size and screen placement on `ScreenText`, screen placement on
-`ScreenImage`, and screen placement and fill colour on `ScreenShape` at once.
-App code does nothing for it: never define or read the editor's override store.
-Nothing from alpha.11 changed meaning.
-
-`2.0.0-alpha.13` adds no API. In the console's visual editor a creator can now
-change `ScreenText` text and `ScreenImage` images, opacity and fit, written as
-literals. Two rules keep them editable:
-
-- Write a still image, including a placeholder, as `src`:
-  `<ScreenImage src="/images/placeholder.png" ... />`. The template ships
-  `public/images/placeholder.png` for anything "to be replaced". Never write
-  `source={{ kind: "default" }}` or `source={{ kind: "image", src }}` for a still
-  image: `source` wins over `src`, and the editor cannot swap an image that has a
-  `source` prop. Keep `source` for GIFs, textures and media a program produces.
-- Write `text` as a literal string with no `lines` prop
-  (`<ScreenText text="Tap to start" ... />`). Text built from a variable, an
-  expression or a template literal can only be changed in code.
-
-Nothing from alpha.12 changed meaning.
-
-`2.0.0-alpha.14` adds no API. In the console's visual editor a creator can now
-move and resize a `ScreenImage` placed by its anchor edges. It stays draggable
-only when it has an `anchors` prop, no `transform` prop, and all four edges are
-number literals:
-`<ScreenImage src="/images/placeholder.png" anchors={{ left: -0.5, right: 0.5, top: 0.8, bottom: 0.2 }} />`.
-A move shifts every edge, a resize moves only the dragged edges, and an anchored
-image never rotates in the editor. Nothing from alpha.13 changed meaning.
-
-`2.0.0-alpha.15` adds no API. A `ScreenImage` whose file is missing or fails to
-load now draws the default picture and logs a warning instead of stopping the
-whole view; the rest of the scene keeps rendering, and changing `src` to a file
-that loads shows it. Still check that every image path exists under `public/`:
-the default picture is a safety net, not a substitute. Nothing from alpha.14
-changed meaning.
-
-`2.0.0-alpha.17` adds `Scenes` and `Scene`: split the app into named screens with
-`<Scenes current={scene}>` and `<Scene id="quiz" label="Quiz">` children, once inside the canvas
-and once in the HTML around it; the same `id` in both is one screen. Keep `current` in the app's
-own `useState` and move it from code (a button, a timer). `id` is a lowercase name code refers
-to; `label` is what the console's scene list shows, and the creator can rename it there. Each
-scene should render on its own with the settings' sample values, because the editor opens
-screens directly. The starter has one `start` scene in both trees. Nothing from alpha.16
-changed meaning.
-
-`2.0.0-alpha.16` adds no API. A `MeshRenderer` model (`value.assetUrl`) and an
-`AudioPlayer` sound (`src`) written as literals show as rows in the console's
-visual editor, where the creator can replace the file. Keep them literals (not
-computed or imported URLs) when the creator should be able to swap them. Nothing
-from alpha.15 changed meaning.
+`vincentt outdated` reports how far a project is behind and what each step asks of it. Some parts
+are **experimental**, and their props may change: `Faceless`, `HairLock`, `ForearmOccluder`, and
+liquify's hands in front. The SDK grounding marks them.
 
 ### Choose a scene architecture and state model
 
@@ -150,22 +91,39 @@ smallest architecture that matches the scene:
 - **Delegated components:** an effect has its own lifecycle, assets, or input
   contract. Extract a named component and pass explicit props; the parent owns
   phase transitions and user-visible state.
-- **DOM-first flow:** forms, games, QR handoff, or accessibility-first controls.
-  Use `<Html>` / `Overlay` for DOM interaction and keep AR meshes as visual or
+- **DOM-first flow:** forms, buttons, links, or accessibility-first controls.
+  Put the page in the SDK's `<PageLayer>` and keep AR meshes as visual or
   tracking support. Do not place raw DOM inside the R3F scene.
 - **Data-driven render groups:** only for editor-like, reorderable, or layered
   scenes. Use the scene-object store, `createRenderPlan`,
   `SequentialRenderPasses`, and `SceneObjectRenderer`; do not introduce render
   groups for a fixed two-mesh scene.
 
-The starting scene has two `<RenderGroup>`s, from `src/vincentt/RenderGroup.tsx`.
-Each group is drawn over the ones written before it, however near their parts
-are, so a title in `2D Foreground` covers a model in `3D Scene`. Put new parts
-inside a group, and change what is in front by moving a group. The visual editor
-lists groups as layers. Leave that file as it is: with other code in it the
-editor no longer changes groups. Do not add a `SequentialRenderPasses` of your
-own beside them. A light shines on every group, or only on its own with
-`userData={{ lights: "group" }}`.
+Before writing a `useFrame` or an event handler, look for a part that says it as plain values. The
+person can then change it in the visual editor:
+
+- **"When this happens, do that"** (show, hide, play or change a part on a tap, an expression, a
+  hand sign or a delay): `<Interaction>`.
+- **How a part comes, repeats, moves and goes**: its `motion` prop, on `Model`, `Object3D`,
+  `ScreenText`, `ScreenImage`, `ScreenShape`, `ImageSequence` and `ScreenGroup`.
+- **A look for the whole picture** (filter, vignette, grain, glow, blur): `<PostEffects>`.
+- **Screens**: `<Scenes current={scene}>` with `<Scene id="quiz" label="Quiz">` children, once inside
+  the canvas and once in the HTML around it; the same `id` in both is one screen. Keep `current` in
+  the app's own `useState`. Each scene must render on its own with the sample values of `settings`,
+  because the editor opens screens directly. The starter has one `start` scene in both trees.
+
+The starting scene has two of the SDK's `<RenderGroup>`s. Each group is drawn over the ones written
+before it, however near their parts are, so a title in `2D Foreground` covers a model in `3D Scene`.
+Put new parts inside a group, and change what is in front by moving a group; the visual editor lists
+groups as layers. Always write `type`, `"3d"` or `"2d"`. `<PostEffects>` takes a place among the
+groups: it changes what is written before it, and a group after it stays as it is. Do not add a
+`SequentialRenderPasses` of your own beside them. A light shines on every group, or only on its own
+with `userData={{ lights: "group" }}`.
+
+A project made from an older template has its own copy of the part in `src/vincentt/RenderGroup.tsx`.
+It works for groups alone, but `<PostEffects>` beside it hides parts of the scene. To use them,
+import `RenderGroup` from `@vincentt-xr/sdk` instead, write `type` on each group, and remove the
+copy.
 
 Use React state for values the user must see or that determine React structure:
 phase, selected asset, score, visibility, and serialized scene data. Keep
@@ -193,6 +151,11 @@ assets or scene behavior.
   overlays. It owns the screen transform; use `fit` for content aspect. A still
   image is `src="/images/..."` (a placeholder is `/images/placeholder.png`), so
   the visual editor can swap it.
+- **`ImageSequence`**: an animated picture, from single pictures, a sprite sheet or a GIF, placed
+  like a `ScreenImage`.
+- **`ScreenGroup`**: moves, scales and hides several of these as one.
+- **`PageLayer`**: HTML in front of the effect, for what is tapped, typed in or followed as a link.
+  It is never in a photo or video; the parts above are.
 - **`ScreenShape`**: editable vector rectangles, circles, and lines. Use it for
   outlines, masks, and debug geometry; line endpoints are normalized within the
   shape, not design pixels.
@@ -205,9 +168,8 @@ assets or scene behavior.
 ### Coordinate contract — declare the source before placing anything
 
 The SDK's [screen-space coordinate API](https://github.com/vincentt-xr/sdk/blob/main/docs/api/screen-space-coordinates.mdx)
-is the source of truth for conversion ownership. This section records only the
-template's pinned-SDK compatibility rule; update it when the template changes
-SDK version instead of copying another coordinate implementation here.
+is the source of truth for who converts what; its copy for the installed version is
+`node_modules/@vincentt-xr/sdk/docs/api/screen-space-coordinates.mdx`.
 
 Screen primitives use SDK design pixels by default: a 720×1280 canvas with its
 origin at the centre and positive Y upward. Screen-pixel helpers map that canvas
@@ -219,15 +181,15 @@ adding manual crop or mirror math to its position.
 
 | Source data                                | Origin and axes                                   | Convert once with                                                                                    |
 | ------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Face landmark or bounds from `useFaceInfo` | **feed** space: normalized 0..1, top-left, Y down | `normalizedToScreenPixels({ point, viewportSize })` (alpha.8: `feedToScreenPixels(point, viewport)`) |
+| Face landmark or bounds from `useFaceInfo` | **feed** space: normalized 0..1, top-left, Y down | `feedToScreenPixels(point, viewport)`, or `normalizedToScreenPixels({ point, viewportSize })`          |
 | Low-level hand, gesture, or body point     | **tracker** space: centre-origin; X right, Y up   | `trackerPointToScreenPixels({ point, viewportSize })`                                                |
-| Iris / holistic result point (alpha.8)     | feed (`center`, face) or tracker (hands, pose)    | the same two helpers, by space                                                                       |
+| Iris / holistic result point               | feed (`center`, face) or tracker (hands, pose)    | the same two helpers, by space                                                                       |
 | DOM pointer/client point                   | viewport top-left, Y down                         | `clientToScreenPixels({ point, rect })`                                                              |
-| Camera-media pixel                         | **source** media top-left, Y down, never mirrored | `mediaToScreenPixels({ point, layout, mirrored })`; alpha.8: `sourceToFeed(point, useXRFeedCrop())`  |
-| Any feed / tracker point into 3D           | feed or tracker                                   | `TrackingAnchor`; alpha.8: `feedToWorld(point, camera)` / `trackerToWorld(point, camera)` on z = 0   |
+| Camera-media pixel                         | **source** media top-left, Y down, never mirrored | `sourceToFeed(point, useXRFeedCrop())`, or `mediaToScreenPixels({ point, layout, mirrored })`        |
+| Any feed / tracker point into 3D           | feed or tracker                                   | `TrackingAnchor`, or `feedToWorld(point, camera)` / `trackerToWorld(point, camera)` on z = 0         |
 | World point                                | Three.js world space                              | `worldToScreenPixels({ point, camera, viewportSize })`; hide when depth is outside `[-1, 1]`         |
 
-**The spaces, named (alpha.8).** The SDK's coordinate toolkit names six spaces
+**The spaces, named.** The SDK's coordinate toolkit names six spaces
 and owns every move between them: **source** (raw media pixels, never
 mirrored) → **feed** (the camera texture: source cover-cropped to the render
 size, enlarged by `perf.cameraZoom`, mirrored for the webcam only — where every
@@ -346,6 +308,19 @@ write the app in this shape:
 5. **Asset paths are plain strings** (`"/models/bomb.glb"`), in `settings` or at the loader,
    never assembled from parts.
 
+6. **Texts and pictures are literals on the tag.** What decides whether the editor can change them:
+   - `ScreenText`: `text` as a literal string, with no `lines` prop. Text from a variable, an
+     expression or a template literal is changed in code only.
+   - `ScreenImage`: a still image, a placeholder too, as `src`
+     (`<ScreenImage src="/images/placeholder.png" ... />`; the template ships that file). `source`
+     wins over `src` and the editor cannot swap it, so keep `source` for GIFs, textures and media a
+     program makes. Placed by its edges, it can be dragged when it has `anchors` with all four as
+     number literals and no `transform`:
+     `anchors={{ left: -0.5, right: 0.5, top: 0.8, bottom: 0.2 }}`.
+   - `Model`, `AudioPlayer`: `src` as a literal path, not a computed or imported URL.
+   - Check that every file exists under `public/`. A picture that does not load draws a default one
+     and warns; that is a safety net, not a placeholder.
+
 Then run `vincentt editor --check` and fix what it lists that you can fix. It needs no account
 and makes no network request; `--json` gives each item a reason code and `file:line`. A CLI
 that does not know `--check` yet refuses the flag: skip the step then.
@@ -420,68 +395,108 @@ Each pattern names which primitives compose it (SDK components + template helper
 - `<GestureTracker />` (SDK) to enable gesture detection
 - `<ScreenSpaceUI>` (SDK) overlay with a "do the peace sign" prompt and decorative frame
 - `<GestureTrigger gestures={["victory"]} onTrigger={...}>` (SDK) fires the capture (or `useGestureHold` for a debounced hold-to-trigger)
-- `usePhotoCapture()` (template) returns the photo; hand to state, download, or share
+- `usePhotoCapture()` (template) returns the photo; hand to state, download, or share. A photo from a **tap** needs none of this: `useCapture()` and `<CaptureShareScreen>` (SDK) take it, show it, share and save it, and the person can change that screen in the editor. `takePhoto()` of the SDK hook does nothing without a tap, so a gesture or a timer uses the template's hook
 - Optional: 3-2-1 countdown `<SpriteSheet>` (template) before the capture
 
-#### face-decoration (single-scene face effect)
+#### worn-on-the-head (hats, glasses, earrings, masks)
 
-- `<FaceTracker>` wrapping `<TrackingAnchor target="face.forehead">` (SDK) with a 3D mesh/texture
-- Optional `<FaceTracker.Mesh />` (SDK) for full deforming face coverage
-- No interaction required — the decoration simply follows the face
+- `<FaceTracker>` with one `<HeadAttachment point="crown">` (SDK, `/face-effects`) for each thing worn. It fits the whole head, so what is in it turns and comes nearer with it. Its children are in **centimetres** around the point, +Y up and +Z out of the face; a model made in metres takes `offset={{ scale: 100 }}`. Points: `headCenter`, `crown`, `forehead`, `noseBridge`, `noseTip`, `chin`, `leftEar`, `rightEar`, `leftEarLobe`, `rightEarLobe`
+- `<HeadOccluder />` beside them hides what passes behind the head (the arms of glasses, the back of a brim). On SDK `2.0.0-alpha.26` its head shape cannot be loaded ("head occluder load failed" in the console): what is worn is drawn whole, and the scene goes on. So show the front of a hat or glasses there, or cut the back off the model
+- Ready made: `<Earrings>`, `<Necklace>`, `<FacePiercing>`
+- A flat sticker on a point of the face, or something that follows the jaw: `<TrackingAnchor target="face.forehead">`
+
+```tsx
+import { Model } from "@vincentt-xr/sdk";
+import { FaceTracker } from "@vincentt-xr/sdk/tracking";
+import { HeadAttachment } from "@vincentt-xr/sdk/face-effects";
+
+<FaceTracker>
+  <HeadAttachment point="crown" offset={{ position: [0, -1.5, 0] }}>
+    <Model name="Hat" src="/models/hat.glb" />
+  </HeadAttachment>
+</FaceTracker>;
+```
+
+#### face-look (makeup, eyes, skin, shape)
+
+- `<LipEffect shade="berry" />`, `<Blush />`, `<Eyeshadow />`, `<Eyeliner />`, `<Brows />` (SDK, `/face-effects`) for makeup; `<IrisEffect color="#35b6ff" />` for eye colour; `<FaceRetouch />` for skin
+- `<FaceLiquify>` for big eyes or a slim face, `<FaceSwap>` for a face from a photo or another person, `<PaintedFace>` for a picture on the skin
+- They find the face by themselves; inside a `<FaceTracker>` they take that face
+- A material of your own on the whole deforming face: `<FaceMesh material={faceMaterial} />` (`/tracking`, a three.js material) inside `<FaceTracker>`
+
+#### reaction (when this happens, do that)
+
+- `<Interaction>` (SDK) says it as plain values, and the person can change it in the editor. Mount it in the scene it belongs to; `target` and `part` are the `name` of a part
+
+```tsx
+import { Interaction, Model } from "@vincentt-xr/sdk";
+
+<Model name="Star" src="/models/star.glb" visible={false} motion={{ in: { look: "pop" } }} />
+<Interaction name="Star on" when="mouthOpen" action="toggle" target="Star" />
+<Interaction name="Next" when="tapScreen" action="goToScene" scene="result" />
+```
+
+- `when`: `tapScreen`, `tapPart`, `mouthOpen`, `smile`, `blink`, `handSign`, `faceFound`, `faceLost`, `sceneStart`, `delay`. `action`: `show`, `hide`, `toggle`, `playSound`, `stopSound`, `playAnimation`, `goToScene`, `set`
+- Write code (`useGesture`, `useFaceAction`, below) for what it cannot say: a score, a chain of conditions, a value that follows a movement
+
+#### picture-look (a filter on the finished picture)
+
+- `<PostEffects>` (SDK) among the render groups, with `<Filter look="film" />`, `<Vignette />`, `<Grain />`, `<Bloom />`, `<BokehBlur keepSharp="person" />` and others in it. It changes the camera, the 3D and the 2D written **before** it; a title that must stay sharp goes in a group after it
+- Never add `postprocessing` or an `EffectComposer`: they take the drawing over, and the order of the groups is lost
 
 #### hand-effect / body-effect
 
 - `<HandTracker>` or `<BodyTracker>` (SDK) + `<TrackingAnchor target="hand.indexTip">` / `<TrackingAnchor target="body.leftShoulder">`
 - 3D objects follow the landmark each frame
+- Trails, sparkles or fire on the hands: `<HandEffect>`, or `<Particles look="fire" from="fingertips" />` (SDK, `/particles`)
+- A character over the whole person: `<BodyRig model={…} idle={…}>` with a Mixamo-rigged model of your own; the same model as `<BodyOccluder model={…}>` hides what is behind the real person
 
-#### segmentation-background
+#### background-replacement
 
-- `<Segmentation type="portrait" />` (SDK; registers the segmentation pipeline; mounts alongside a state/ref for the mask)
-- Pass the resulting mask texture to `<VideoBackground segmentationMask={mask} customBackground={replacementColor} />` (SDK) in App.tsx
-- **(alpha.8)** or, for any background media: `<ScreenSpaceUI>` with a full-screen `<ScreenImage>` (image / video / GIF / shader plane) at a low `renderOrder` and `<PersonCutout renderOrder={100} />` above it; tune `maskFeather` / `maskErode` for edge spill
+- `<ScreenSpaceUI>` with a full-screen `<ScreenImage>` (picture, video, GIF) at a low `renderOrder`, and `<PersonCutout renderOrder={100} />` (SDK) above it; it finds the person by itself. Tune `maskFeather` / `maskErode` at the edge
+- A blurred background: `<PostEffects><BokehBlur keepSharp="person" /></PostEffects>` before the 3D group
 
 #### gesture-controlled (no tracker visuals)
 
 - `<GestureTracker>` + `<GestureTrigger>` (SDK) drives effects (particles, scene transitions, animations) off the recognizer's named labels without any visible hand/face overlay
-- **(alpha.8)** `<GestureListener gesture="pinch" onBegin={…} onEnd={…} />` or `useGesture` (SDK) for landmark gestures — pinch to grab, wave to reset, nod to confirm, raised arm to start — with hold / cooldown / loss handling and no `<GestureTracker>`
+- `<GestureListener gesture="pinch" onBegin={…} onEnd={…} />` or `useGesture` (SDK) for landmark gestures — pinch to grab, wave to reset, nod to confirm, raised arm to start — with hold / cooldown / loss handling and no `<GestureTracker>`
 
-#### holistic-scene (alpha.8)
+#### holistic-scene
 
 - `<HolisticTracker>` (SDK) once, above any phase switch, with `<HolisticTracker.Face>`, `<HolisticTracker.Hand hand="right">`, `<HolisticTracker.Body>` and `TrackingAnchor` children; `getHolisticSignals(result)` for combined cues such as a raised open hand while smiling
 - `outputFaceBlendshapes={false}` when expressions are not needed (keeps inference on the GPU)
 
-#### hand-try-on (alpha.9)
+#### hand-try-on
 
 - `<HandOccluder hand="right" model={handGltf.scene} inflate={-0.1}>` (SDK, `/tracking`), one per hand, outside any tracker: the real hand hides the back of what it wears
-- Inside it: `<HandAttachment joint="ringMcp" along={0.6}>` for a ring, `<HandTattoo>` for art on the skin; experimental `<WristAttachment along={1.6}>` for a watch, with `forearm` and `armMask="skin"` on the `HandOccluder`
-- The model is a rigged hand on the SDK's rig contract: the template ships `public/models/hand-v1.glb` (see the SDK grounding's hand rig section); it is CC BY, so show its credit text from `CREDITS.md` in the experience
+- Inside it: `<HandAttachment joint="ringMcp" along={0.6}>` for a ring, `<HandTattoo>` for art on the skin; `<WristAttachment along={1.6}>` for a watch, with `forearm` and `armMask="skin"` on the `HandOccluder`
+- The model is a rigged hand on the SDK's rig contract: the template ships `public/models/hand-v1.glb` (see the SDK grounding's hand rig section; use this file and not `sdkModelAsset("hand")`, whose hosted copy cannot be loaded on SDK `2.0.0-alpha.26`); it is CC BY, so show its credit text from `CREDITS.md` in the experience
 
-#### touch-objects (alpha.9)
+#### touch-objects
 
 - `<HandTouch showColliders>` (SDK, `/tracking`) once, outside any tracker, with `<Touchable shape="sphere" size={0.4} position={[0, 0.5, 0]} onTap={…} />` children: pinch to grab and throw, push and poke, hover and tap
 - `pointer` lets the mouse or touch screen play too (desktop without a camera)
 
-#### instruction-prompt (alpha.9)
+#### instruction-prompt
 
 - `<HandInstruction gesture="peace" text="Peace to start" model={hand.scene} poses={hand.animations} onComplete={start} />` (SDK, `/instructions`) inside `XRScene`: a looping ghost hand shows the gesture, holding it for `holdMs` (400) completes it; it acquires the hand model itself (no `HandTracker`, not `GestureTracker`)
 - `<FaceInstruction expression="smile" text="Smile to start" model={face.scene} onComplete={start} />` for an expression; `<BodyInstruction pose="hooray" text="Arms up to start" model={body.scene} poses={body.animations} onComplete={start} />` for a body pose
-- The ghost needs a model, loaded with `useLoader`: for hands the template ships `public/models/hand-v1.glb` (a rig-contract hand with the 11 gesture clips; CC BY, so show its credit text from `CREDITS.md` in the experience); for a face, a model with expression morph targets (the SDK's `face-v1.glb`, meshopt-compressed); for a body, a humanoid with one clip per pose plus an `idle` clip. Add any model you bring to `public/models/` and `CREDITS.md`
+- The ghost needs a model, loaded with `useLoader`: for hands the template ships `public/models/hand-v1.glb` (a rig-contract hand with the 11 gesture clips; CC BY, so show its credit text from `CREDITS.md` in the experience); for a face, a model of your own with expression morph targets; for a body, a humanoid with one clip per pose plus an `idle` clip. Add any model you bring to `public/models/` and `CREDITS.md`
 - Vocabularies: `HAND_GESTURES`, `FACE_EXPRESSIONS`, `BODY_POSES` (and `defineHandGesture` / `defineFaceExpression` / `defineBodyPose` for your own); `onStatusChange` reports waiting / detected / holding / done
 - `useHandGesture` / `useFaceExpression` / `useBodyPose` for the detection alone, with your own UI (`<Instruction>` for another layout)
 
-#### particles (alpha.9)
+#### particles
 
-- `<ParticleEmitter preset="laser" target="eyes" />` (SDK, `/particles`): laser eyes, one emitter in front of each eye; inside a `FaceTracker` it follows that face, anywhere else it tracks the face itself
-- A custom emitter is placed like any 3D object (its +Z is forward): `<ParticleEmitter shape="cone" angle={20} rate={120} speed={40} lifetime={1.2} color={["#ffffff", "#ff3b30"]} size={[1.2, 0.2]} />`; inside a tracker, `HeadAttachment` or `TrackingAnchor` it follows that face or hand
-- Particles live on in world space: a moving emitter leaves a trail, `emitting={false}` stops new ones and the old ones finish; `gravity`, `wind` and `drag` shape their path, `sprite="streak"` stretches them along the motion
-- Thousands cost one draw (the GPU works out each particle from its spawn record); keep `rate × lifetime` sensible on phones
-- For a one-shot 2D celebration burst over the page (a win, a reveal), the template carries `@tsparticles/confetti`: `import { confetti } from "@tsparticles/confetti"; confetti({ particleCount: 120, spread: 70 })`. It draws on its own canvas above the app; use `ParticleEmitter` for anything that must sit in the 3D scene or follow a face or hand
+- `<Particles look="confetti" />` (SDK, `/particles`) is the one to start with: `look` is `confetti`, `snow`, `sparkles`, `fire`, `laser`, `tears`, `trail` or `own` with a `picture`, and `from` says where they come from (`top`, `eyes`, `head`, `fingertips`, `finger`, `palm`, `here`). It starts the tracking it needs, and the editor lists it
+- `<ParticleEmitter>` only for an emitter of a form that `Particles` has no setting for. It is placed like any 3D object (its +Z is forward): `<ParticleEmitter shape="cone" angle={20} rate={120} speed={40} lifetime={1.2} color={["#ffffff", "#ff3b30"]} size={[1.2, 0.2]} />`; inside a tracker, `HeadAttachment` or `TrackingAnchor` it follows that face or hand
+- Particles live on in world space: a moving emitter leaves a trail, and `emitting={false}` stops new ones while the old ones finish
+- Thousands cost one draw; keep `rate × lifetime` sensible on phones
+- The template also carries `@tsparticles/confetti` for a burst over an HTML page: `import { confetti } from "@tsparticles/confetti"; confetti({ particleCount: 120, spread: 70 })`. It draws on its own canvas above the app, so it is not in a photo or video; in the scene use `Particles`
 - For rigid-body physics (things that fall, bounce, stack or collide), the template carries `@react-three/rapier`: wrap the bodies in `<Physics>` and give each a `<RigidBody>` (`import { Physics, RigidBody } from "@react-three/rapier"`). It adds about 570 KB (brotli) to the first visit of any app that imports it, so use it only when the app needs real physics; a simple arc or bounce is cheaper as your own `useFrame` motion
 
-#### iris-eye-effect (alpha.8)
+#### own-iris-material
 
-- `<IrisEffect mode="shader" color="#4fa3ff" />` or `mode="image"` with a texture (SDK, `/face-effects`); `material` for a custom shader fed by the shared iris uniforms
-- Clip behind the eyelids with a `CanonicalFaceMeshRenderer` repainting the feed without the eye openings at a higher `renderOrder` (see `docs/api/iris-tracking.mdx`)
+- `<IrisEffect mode="shader" color="#4fa3ff" />`, or `picture="/images/galaxy.png"` for a picture on each iris (SDK, `/face-effects`); `material` for a shader of your own fed by the shared iris uniforms. `docs/api/iris-tracking.mdx` in the SDK package is the full contract
 
 ## SDK parts
 
@@ -493,68 +508,53 @@ The SDK is split into task-domain entry points. A symbol imported from the wrong
 door fails with "no exported member". The SDK grounding shows the literal import
 for each API; this is the map of which door to open.
 
-- **`@vincentt-xr/sdk`** — core: providers, scene, screen-space layout, runtime
-  renderers (`Transform3D`, `MeshRenderer`, `SceneObjectRenderer`), `ScreenText`,
-  `Panel`, `SpriteAnimation`, `VideoBackground`, `AspectRatioContainer`,
-  capture/share (`useFrameCapture`, `useMediaRecorder`, `dataURLtoFile`), audio.
+- **`@vincentt-xr/sdk`** — core: the scene (`RenderGroup`, `Scenes`, `Scene`,
+  `PostEffects` and its effects, `Interaction`, `PageLayer`), 3D parts (`Model`,
+  `Object3D`, `Light`, `EnvironmentLight`, `LightAim`, `EdgePin`,
+  `MaterialPicture`), screen parts (`ScreenSpaceUI`, `ScreenText`, `ScreenImage`,
+  `ScreenShape`, `ScreenGroup`, `ImageSequence`, `PersonCutout`), page parts
+  (`Button`, `SplashScreen`, `IntroScreen`, `CaptureShareScreen`), capture and
+  share (`useCapture`, `useShare`, `useFrameCapture`, `useMediaRecorder`), sound
+  (`AudioPlayer`), `ThemeProvider`, the runtime renderers (`Transform3D`,
+  `MeshRenderer`, `SceneObjectRenderer`), `Panel`, `SpriteAnimation`, and the
+  coordinate helpers (`feedToWorld`, `feedToScreenPixels`, `trackerToWorld`,
+  `sourceToFeed`, the `*ScreenPixels` family). To place a tracked point in a
+  screen element's `transform`, use `normalizedToTransform2DPixels`,
+  `viewportSizeToTransform2DPixels` and `screenTransform2DScale`, not the
+  stretching `*ScreenPixels` helpers.
 - **`@vincentt-xr/sdk/tracking`** — trackers: `FaceTracker`, `HandTracker`,
-  `GestureTracker`, `BodyTracker`, `Segmentation`, `TrackingAnchor`,
-  `GestureTrigger`, the bare `FaceMesh`, `useFaceResults`, `useFaceInfo`,
-  `useFaceAction`. **(alpha.8)** `HolisticTracker` (+ `.Face` / `.Hand` /
-  `.Body`, `useHolisticTracking`, `getHolisticSignals`), `useIrisTracking`
-  (+ `IRIS_LANDMARKS`), `useGesture`, `GestureListener`, `GESTURES`,
-  `defineGesture`. **(alpha.9)** the hand rig and hand try-on (`HandRig`,
-  `HandOccluder`, `HandAttachment`, `HandTattoo`, `HandCutout`; experimental
-  `WristAttachment`, `ForearmOccluder`), touch objects (`HandTouch`,
-  `Touchable`, `useHandTouch`), body triggers (`BodyTrigger`,
-  `useBodyTrigger`), `ShoulderOccluder`, `CanonicalTorsoFrame`, `useHairMask`.
-  **(alpha.10)** the body avatar (`BodyRig`, `getBodyPose`), `BodyOccluder`,
-  `BodyAttachment`, `useBodyDepthTexture` (+ `BODY_DEPTH_GLSL`), two people
-  (`getBodies`, `useBodyIds`, `useBodyMaskTexture`), `HandNails`, and
-  `sdkModelAsset` for the SDK-hosted hand, glove and body models.
-- **`@vincentt-xr/sdk/face-effects`** — face deep: FaceMesh material config,
-  retouch, canonical mesh, head-binding. **(alpha.8)** `IrisEffect`,
-  `LipEffect`, `SegmentationOverlay` face-region masks. **(alpha.9)** makeup
-  (`Blush`, `Contour`, `Highlighter`, `Eyeshadow`, `Eyeliner`, `Brows`,
-  `MakeupDesign`, `MadeUpCamera`, `useMakeupSkinTone`), drawing on the live
-  face (`FaceAtlasLayer`), `FaceSwap` / `FaceMirror` / `FaceTextureLayer` (your
-  own face texture with `useFaceTexture`; `FaceTransfer` without React),
-  `FaceLiquify`, `FaceWarp3D`, face characters (`FaceRig`, `ExternalFaceMesh`,
-  `FaceReprojection`, `FaceMorph`, `FaceExpressionController`), `FaceInset`,
-  content pinned to the face surface (`PinToFaceMesh`, `FaceSurfaceOccluder`),
-  head accessories (`HeadAttachment`, `CanonicalHeadFrame`, `Earrings`,
-  `Necklace`, `FacePiercing`, `SpringSwing`, and `HeadOccluder`'s new `neck`
-  bust, also `NeckOccluder`), and the experimental `Faceless` and `HairLock`.
-- **`@vincentt-xr/sdk/instructions`** **(alpha.9)** — prompts that ask for a
-  hand gesture, a face expression or a body pose with a ghost 3D hint:
-  `HandInstruction`, `FaceInstruction`, `BodyInstruction`, the generic
-  `Instruction`; the detectors `useHandGesture`, `useFaceExpression`,
-  `useBodyPose`; the vocabularies `HAND_GESTURES`, `FACE_EXPRESSIONS`,
-  `BODY_POSES`; the hint kit (`useGhostModel`, `HintStage`).
-- **`@vincentt-xr/sdk/particles`** **(alpha.9)** — GPU particles:
-  `ParticleEmitter` (placed anywhere; inside a tracker it follows it),
-  `PARTICLE_PRESETS`, and the `ParticleSystem` building block. **(alpha.10)**
-  `HandEffect`: a trail, sparkles or fire following the hands.
-- **`@vincentt-xr/sdk`** also exports the coordinate helpers: the
-  `*ScreenPixels` family today, and **(alpha.8)** the coordinate-space toolkit
-  (`feedToWorld`, `feedToViewport`, `feedToScreenPixels`, `trackerToFeed`,
-  `feedToTracker`, `trackerToWorld`, `sourceToFeed`, `feedToSource`,
-  `computeFeedCrop`, `isMirroredSourceKind`) plus `PersonCutout`.
-  **(alpha.11)** `normalizedToTransform2DPixels` (and its inverse
-  `transform2DPixelsToNormalized`), `viewportSizeToTransform2DPixels` and
-  `screenTransform2DScale`: use these, not the stretching `*ScreenPixels`
-  helpers, to place a tracked point in a screen element's `transform`.
-- **`@vincentt-xr/sdk/scene-object`** — public authoring state: scene-object and
-  component types, factories, selectors, immutable store operations, and the
-  render-group API.
-- **`@vincentt-xr/sdk/low-level`** — escape hatch: raw model-node reads, selector
-  hooks, custom-tracker plumbing (`useXRContext`, `useXRReady`, `useXRError`,
-  `useXRCameraTexture`, `useXRModelNode`). **(alpha.8)** `useXRFeedCrop`, the
-  gesture engine and measures (`stepGestureDetector`, `measurePinch`,
-  `OscillationTracker`, …), the
-  iris compute seam. **(alpha.9)** `useXRFeedAspect`, the hand rig and touch
-  pieces (`HandRigContext`, `TouchWorld`). Reach here only when core + tracking
-  can't express it.
+  `GestureTracker`, `BodyTracker`, `HolisticTracker`, `ImageTarget`,
+  `Segmentation`; `TrackingAnchor`; reading the face (`useFaceInfo`,
+  `useFaceDetection`, `useFaceAction`, `FaceMesh`, `useIrisTracking`); gestures
+  (`useGesture`, `GestureListener`, `GestureTrigger`, `defineGesture`); hands
+  (`HandRig`, `HandOccluder`, `HandAttachment`, `HandTattoo`, `HandNails`,
+  `HandCutout`, `WristAttachment`, `HandTouch`, `Touchable`); bodies
+  (`BodyTrigger`, `BodyRig`, `BodyOccluder`, `BodyAttachment`,
+  `ShoulderOccluder`, `useBodyIds`, `useBodyMaskTexture`); `useHairMask`.
+- **`@vincentt-xr/sdk/face-effects`** — on the face and head: makeup
+  (`LipEffect`, `Blush`, `Contour`, `Highlighter`, `Eyeshadow`, `Eyeliner`,
+  `Brows`, `MakeupDesign`), `IrisEffect`, `FaceRetouch`, `PaintedFace`,
+  `FaceLiquify`, `FaceSwap`, `FaceMirror`, `FaceInset`, `FaceWarp3D`, face
+  characters (`FaceRig`, `ExternalFaceMesh`, `FaceMorph`), what is worn
+  (`HeadAttachment`, `HeadOccluder`, `Earrings`, `Necklace`, `FacePiercing`,
+  `SpringSwing`), `PinToFaceMesh`, `SegmentationOverlay`, and the experimental
+  `Faceless` and `HairLock`.
+- **`@vincentt-xr/sdk/instructions`** — prompts that ask for a hand gesture, a
+  face expression or a body pose with a ghost 3D hint: `HandInstruction`,
+  `FaceInstruction`, `BodyInstruction`, the generic `Instruction`; the detectors
+  `useHandGesture`, `useFaceExpression`, `useBodyPose`; the vocabularies
+  `HAND_GESTURES`, `FACE_EXPRESSIONS`, `BODY_POSES`.
+- **`@vincentt-xr/sdk/particles`** — `Particles` (ready-made looks), `HandEffect`
+  (a trail, sparkles or fire on the hands), `ParticleEmitter`.
+- **`@vincentt-xr/sdk/product`** — `ProductViewer`, `useProductAr`: a product in
+  the room, through the phone's own AR viewer.
+- **`@vincentt-xr/sdk/scene-object`** — the serialized authoring store of an
+  editor-like app: scene-object types, factories, selectors, store operations.
+  Its `RenderGroup` is a type of that store, not the component.
+- **`@vincentt-xr/sdk/low-level`** — escape hatch: `useXRContext`, `useXRReady`,
+  `useXRError`, `useXRCameraTexture`, `useXRModelNode`, `useXRFeedCrop`, the
+  gesture engine and measures. Reach here only when the other doors can't
+  express it.
 
 Trackers self-register when mounted — no `registerXRPipeline` call.
 
@@ -596,14 +596,14 @@ deliberate hard cutout. Opaque 3D meshes normally keep both `depthTest` and
 not replace material depth settings or impose a universal order across opaque
 and transparent queues.
 
-For UI that must be captured in screenshots and recordings, prefer
-`ScreenSpaceUI`, `ScreenText`, `ScreenImage`, or `ScreenShape`. Use the DOM
-`<Overlay>` helper only for browser-native controls, QR codes, or other content
-that must remain HTML. It starts with `pointerEvents="none"` and an `Html`
-`zIndexRange`, so it cannot block camera gestures. Set `interactive` only for a
-visible control with a deliberate touch target, then return it to noninteractive
-when hidden. DOM z-index determines DOM stacking only; it cannot draw over a
-later R3F pass, and DOM content is intentionally absent from canvas capture.
+For UI that must be captured in screenshots and recordings, use `ScreenSpaceUI`,
+`ScreenText`, `ScreenImage`, or `ScreenShape`. For what is tapped, typed in or
+followed as a link, use the SDK's `<PageLayer>`: a page of HTML in front of the
+effect, whose buttons keep their taps and which lets every other tap through to
+the effect. It is never in a capture. Do not use drei's `<Html fullscreen>` for
+that: it covers the canvas. The template's `<Overlay>` stays for a QR code in a
+corner. DOM z-index determines DOM stacking only; it cannot draw over a later
+R3F pass.
 
 Verified references: [depth-lens camera shader](https://github.com/vincentt-xr/depth-lens/blob/main/src/Scene.tsx)
 and [connect-pair interactive DOM HUD](https://github.com/vincentt-xr/connect-pair-game/blob/main/src/Game.tsx).
@@ -701,7 +701,7 @@ useGestureHold({ gesture: "victory", holdMs: 600, onTrigger: takePhoto });
 - `holdMs: 0` fires on first detection (instant); larger values require a deliberate hold.
 - **`armDelayMs` (default 500) is the scene-transition guard.** When a gesture advances to a new scene, the user's hand is often still in that gesture as the next scene mounts — without an arm delay the new scene would fire instantly off the lingering gesture. The default keeps "the next scene doesn't double-fire" working out of the box. Pass `armDelayMs: 0` only if you genuinely want instant-on-mount.
 - `enabled: false` gates it without unmounting (e.g. only accept the gesture after a celebration finishes).
-- **(alpha.8)** For landmark gestures — pinch, grab, wave, nod, a raised arm,
+- For landmark gestures — pinch, grab, wave, nod, a raised arm,
   the finger-count signs — use the SDK's `useGesture(name, { holdMs,
 cooldownMs, onBegin, onEnd })` or `<GestureListener>` instead: it has the
   hold, hysteresis, cooldown and tracking-loss handling built in and needs no
@@ -794,17 +794,17 @@ if (!shared) {
 }
 ```
 
-These template hooks are thin wrappers over the SDK's own capture surface
-(`useMediaRecorder`, `useFrameCapture`, `dataURLtoFile` — all on the core door).
-Prefer the template hooks: they manage the latest preview, return a `Blob` for
-uploads, and keep the photo/video API shapes symmetric. Go direct to the SDK hooks
-only when you need recorder state the wrappers don't expose.
+**Which one.** The SDK's `useCapture()` and `useShare()` are for a capture from a **tap**: they share
+one newest photo with `<CaptureShareScreen>`, which the person edits by name in the editor, and they
+do nothing without a tap. The template's hooks are for everything else, such as a gesture, a timer or
+an upload: they return the `Blob`. Do not mix the two in one flow. The recorder itself is
+`useMediaRecorder` (core door), for state that neither exposes.
 
 For a low-level synchronous alternative, the SDK's `session.captureFrame(): string` returns a raw `data:image/png;base64,...` string.
 
-### HTML overlays (QR codes, sharp DOM UI) — from `src/overlay.tsx`
+### QR codes over the canvas — from `src/overlay.tsx`
 
-Most chrome (frames, prompts, badges) belongs in the 3D scene via `<ScreenSpaceUI>` (SDK) — it composites with the AR content and tracks correctly. Use HTML overlays only for content that must be pixel-sharp and is awkward in 3D, chiefly **QR codes** (they moire and soften when projected onto a textured plane).
+Frames, prompts and badges belong in `<ScreenSpaceUI>` (SDK), where a photo has them; buttons, forms and links in `<PageLayer>` (SDK). `<Overlay>` is for what must be pixel-sharp in a corner, chiefly **QR codes**, which moire and soften on a textured plane.
 
 Overlays render as plain DOM positioned over the canvas, inside the portrait frame. They are NOT R3F — use HTML/CSS inside them, not meshes. Place an overlay anywhere in your `Scene.tsx` return; it portals visually above the canvas via absolute positioning.
 
@@ -897,22 +897,15 @@ The same applies to a `useVideoCapture()` `latest` preview — wrap the `<video>
 
 A sprite sheet is one image holding a grid of animation frames. Use it for countdowns, animated stickers, mascots, and particle bursts — anything frame-by-frame.
 
-> **The SDK also ships a sprite player — `<SpriteAnimation>` (core door).** The two
-> are not interchangeable, so pick by where the sprite lives:
+> **On the screen, use the SDK's `<ImageSequence>`** (core door, inside `<ScreenSpaceUI>`): it plays single
+> pictures, a sprite sheet or a GIF, once or again and again, the person can change it in the editor, and it
+> takes `motion`:
+> `<ImageSequence src="/images/sheet.webp" columns={8} rows={6} fps={12} transform={place} />`.
 >
-> - **Screen-space overlay** (a frame border, an instruction graphic, anything
->   anchored to the viewport) — use the SDK's `<SpriteAnimation sheet={{ url, cols,
-rows, frames, fps }} anchors={...} />`. It must live inside a `<ScreenSpaceUI>`,
->   defaults to full-screen, and contain-fits via `contentAspect`.
-> - **World-space, or anything needing per-frame control** (a sticker pinned to a
->   landmark inside `<TrackingAnchor>`, a one-shot countdown with `onComplete`, a
->   particle burst) — use the template's `<SpriteSheet>` / `useSpriteSheet` /
->   `useInstancedSpriteUV` below. The SDK component has no world-space, no `loop`,
->   no `playing`, and no `onComplete`.
->
-> Note the prop shapes differ: the SDK takes one `sheet` object (`cols`/`rows`/
-> `frames` plus a `url` it loads itself); the template takes a loaded `texture` plus
-> flat `columns`/`rows`/`frameCount`. Don't mix them.
+> The template's `<SpriteSheet>` below is for a sprite **in the 3D scene** (a sticker on a landmark inside
+> `<TrackingAnchor>`), and for one that must say when it is done (`onComplete`). For many sprites at once start
+> with `<Particles look="own" picture="/images/leaf.png" />`; `useInstancedSpriteUV` is for a burst whose
+> movement you write yourself.
 
 Two tiers:
 
@@ -979,7 +972,7 @@ useFrame((_s, delta) => {
 
 ## Face, world and image tracking
 
-The SDK (`2.0.0-alpha.17`) tracks **faces, hands and bodies** in the camera feed, recognises
+The SDK tracks **faces, hands and bodies** in the camera feed, recognises
 **gestures**, and cuts out **people and hair** as masks. Every tracker comes from
 `@vincentt-xr/sdk/tracking`, registers itself when mounted, and runs on the phone. This topic
 condenses the tracking parts of the SDK's grounding; when you can open the project's files, the full
@@ -987,14 +980,16 @@ reference is `node_modules/@vincentt-xr/sdk/GROUNDING.md` (its "Trackers", "Read
 and "Tracker performance & lifecycle" sections), with longer guides in
 `node_modules/@vincentt-xr/sdk/docs/`.
 
-Two things it does not do:
+Two limits:
 
 - **World tracking.** The SDK's camera session has no world tracking: it cannot find a floor or a
   table and keep an object on it. To show a 3D product in the room, use `<ProductViewer>` (below),
   which hands off to the phone's own AR viewer.
-- **Image tracking.** This SDK version has no image-target tracker; its grounding documents none.
-  Do not write one or fake one with a face or hand tracker. Say so, and offer a face, hand or body
-  effect, or a screen-space scene, instead.
+- **Image tracking** is there and **not switched on for live apps yet**. `<ImageTarget
+  src="/targets/poster.jpg" width={21}>` puts its children on a printed picture (`width` in
+  centimetres, children in metres). It works only in apps that Vincentt hosts; on your own computer
+  the app runs without it. Tell the person so before you build on it, and offer a face, hand or body
+  effect, or a screen-space scene, instead. Do not write a tracker or fake one.
 
 ### Tracker choice
 
@@ -1006,7 +1001,7 @@ cursors. Mount only the trackers the scene uses, choose `targetFps`
 deliberately, keep per-frame values in refs, and use React state only for
 visible phase or HUD changes.
 
-**(alpha.8) New choices, in order of preference:**
+**In order of preference:**
 
 - **Gestures → `useGesture` / `<GestureListener>`** (`/tracking`), not a
   hand-rolled threshold in `useFrame`. One engine gives enter/exit hysteresis,
@@ -1029,21 +1024,18 @@ visible phase or HUD changes.
   `outputFaceBlendshapes={false}` when you only need landmarks. Never mount
   it beside `<FaceTracker>` / `<HandTracker>` / `<BodyTracker>` — that runs
   two models.
-- **Eye decorations, pupil overlays, iris recolouring → `<IrisEffect>`**
-  (`/face-effects`) and `useIrisTracking` (`/tracking`). Shader, image or
-  custom material per iris, driven by the same shared face model. Its
-  `offset` is the iris position inside the eyelid opening, **not gaze**; use
-  blendshapes (`useFaceAction` eye-look / blink) for expression events.
-  Best following at face `targetFps` 60, but that heats phones — ship the
-  session default and `leadMs` unless the eye effect is the point.
+- **Eye colour, eye decorations → `<IrisEffect>`** (`/face-effects`):
+  `<IrisEffect color="#35b6ff" />` is all it needs; `picture` or `material` for
+  more. `useIrisTracking` (`/tracking`) reads the irises. Its `offset` is the
+  iris position inside the eyelid opening, **not gaze**; use blendshapes
+  (`useFaceAction` eye-look / blink) for expression events.
 - **Background replacement / person cut-out → `<PersonCutout>`** (core)
   over a full-screen `ScreenImage`, with `maskFeather` / `maskErode` for
-  edge spill. It acquires the portrait segmentation itself; no
-  `<Segmentation>` needed. `usePersonMask` + `<SegmentationOverlay>` for a
+  edge spill. It acquires the portrait segmentation itself. `usePersonMask` + `<SegmentationOverlay>` for a
   tinted person / background layer; `useHairMask` for hair.
 
 Model downloads per tracker: face 3.8 MB, hand 7.8 MB, gesture 8.4 MB, body
-5.8 MB, holistic 13.7 MB (alpha.8). Each is a first-load cost on the phone.
+5.8 MB, holistic 13.7 MB. Each is a first-load cost on the phone.
 
 ### Face — `<FaceTracker>`, `useFaceInfo`, `useFaceDetection`, `useFaceAction`
 
@@ -1053,18 +1045,25 @@ children upright while the head tilts). Children authored facing +Z face out of 
 apply `pose.rotation` to an object: it is a reading for effect logic, and applying it turns the
 object the wrong way.
 
+What is **worn on the head** goes in a `<HeadAttachment>`, which fits the whole head (centimetres
+around a named point; the pattern "worn-on-the-head" in "Getting started" lists the points):
+
 ```tsx
-import { FaceTracker, TrackingAnchor } from "@vincentt-xr/sdk/tracking";
+import { FaceTracker } from "@vincentt-xr/sdk/tracking";
+import { HeadAttachment } from "@vincentt-xr/sdk/face-effects";
 
 <FaceTracker>
-  <TrackingAnchor target="face.forehead">
-    <mesh name="crown" position={[0, 0.1, 0]}>
-      <planeGeometry args={[0.3, 0.15]} />
-      <meshBasicMaterial map={crownTex} transparent />
+  <HeadAttachment point="noseBridge">
+    <mesh name="mask">
+      <planeGeometry args={[16, 6]} />
+      <meshBasicMaterial map={maskTex} transparent />
     </mesh>
-  </TrackingAnchor>
+  </HeadAttachment>
 </FaceTracker>;
 ```
+
+A small thing on one point of the face goes in a `<TrackingAnchor target="face.noseTip">`
+("Attaching content" below).
 
 For logic, read the face rather than raw landmark indices. `useFaceInfo({ faceIndex })` returns one
 face or `null`: `landmarks` and `bounds` (normalized, top-left origin), `pose.rotation` (radians:
@@ -1093,8 +1092,9 @@ function FaceLogic() {
   `eyeBlink`, `eyeBlinkLeft`, `eyeBlinkRight`, `eyeBlinkEither`, `mouthOpen`, `mouthPout`,
   `headUp`, `headDown`, `headTurnLeft`, `headTurnRight`, `headTiltLeft`, `headTiltRight`.
   `getFaceActionValue(face, "mouthOpen")` gives a continuous value for animation.
-- **Deforming face mesh** (masks, makeup): `<FaceMesh appearance={{ map: maskTex }} />` inside
-  `<FaceTracker>`.
+- **A painted face**: `<PaintedFace src="/images/face.png" />` (`/face-effects`), painted on the
+  layout of `canonicalFaceTextureUrl`. For a material of your own on the deforming face,
+  `<FaceMesh material={faceMaterial} />` inside `<FaceTracker>`.
 - **To place a face point on screen**, convert it once with `normalizedToScreenPixels` (see the
   coordinate contract in "Getting started"); never mirror or edit `landmarks` yourself.
 
@@ -1290,11 +1290,10 @@ What works on a laptop and breaks on a phone, how to check before release, and w
 
 ### Left and right — the person's own side
 
-**Since alpha.9, left and right mean the person's own side on every source**
+**Left and right mean the person's own side on every source**
 (the selfie webcam, the rear camera, clips and stills): `hand="left"` is their
 real left hand, `face.leftEye` their real left eye, `armRaisedLeft` their real
-left arm. Content inside `<FaceTracker>` or `<HeadBinding>` now turns with the
-head. Never add a left/right swap or a negated rotation to compensate; the SDK
+left arm. Content inside `<FaceTracker>` turns with the head. Never add a left/right swap or a negated rotation to compensate; the SDK
 grounding's "Left and right" section lists which raw readings still use the
 image's sides and the helpers that convert them.
 
@@ -1384,8 +1383,7 @@ workaround is only for projects scaffolded before it. The repository is
   previewed in the console frame shows a face. Preview on the phone, or use a
   local clip as above.
 
-**Hand interaction patterns that held up** (a force-field game driven by one hand,
-SDK alpha.7/alpha.8):
+**Hand interaction patterns that held up** (a force-field game driven by one hand):
 
 - **Smooth the palm, not the fingertips.** Drive the effect from the palm centre
   (the mean of wrist and the four finger bases) passed through a One Euro filter;
@@ -1399,7 +1397,7 @@ SDK alpha.7/alpha.8):
   the mean fingertip-to-wrist distance exceeds an *enter* threshold, closed when
   it drops below a lower *exit* threshold; pinch from thumb-tip to index-tip
   distance normalised by palm width, again with two thresholds. One threshold
-  flickers at the boundary. On alpha.8 this is what `useGesture` /
+  flickers at the boundary. This is what `useGesture` /
   `<GestureListener gesture="pinch" | "grab" | "openPalm">` does for you, with
   hold, cooldown and tracking-loss grace; prefer it.
 - **One hand model.** Read landmarks from `<HandTracker>` (or `useGesture`, which

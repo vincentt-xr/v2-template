@@ -13,6 +13,15 @@ opt-in and is not mounted or requested by ordinary published sessions.
 VITE_MOBILE_XR_ACCEPTANCE_HARNESS=true pnpm dev
 ```
 
+The starting scene draws no face box. For this check, add one to `src/Scene.tsx`, and take it out
+again afterwards:
+
+```tsx
+import { FaceBoundingBox } from "./FaceBoundingBox";
+
+<FaceBoundingBox />;
+```
+
 Record the device, browser, OS, orientation, source, and result for every
 failure. A green automated check does not replace these checks.
 

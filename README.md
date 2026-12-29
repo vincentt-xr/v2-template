@@ -15,9 +15,31 @@ src/
   frame.config.ts     the frame: "phone" (9:16, default) or "full" (the viewport)
   Scene.tsx           the agent's surface: add SDK components and R3F
                       primitives here
+  settings.ts         texts, colours and lists a person changes in the editor
+  FooterHud.tsx       the small footer, an ordinary layer: change or remove it
+  capture.ts, gesture.ts, overlay.tsx, sprite.tsx
+                      helpers for what the SDK has no part for
+app.config.json       title, description and share picture
+public/               files served from the root: models, pictures, fonts
 ```
 
-See `AGENTS.md` and `GROUNDING.md` for the API reference and how to author scenes.
+A new project starts with face tracking on, a title, and two layers: `3D Scene`, and
+`2D Foreground` in front of it.
+
+## Which guide says what
+
+| File                                       | For                                                                                            |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                                | how to work in a project: sign in, test link, dev loop, what to edit and what to leave alone    |
+| `GROUNDING.md`                             | how to build a scene: which part for what, patterns, tracking, assets, phones, publishing       |
+| `node_modules/@vincentt-xr/sdk/GROUNDING.md` | every SDK part, hook and prop, for exactly the installed version                               |
+| `MIGRATION.md`                             | what changed from release to release, read by `vincentt outdated`                               |
+| `docs/mobile-xr-acceptance.md`             | the check on a real phone before a template release                                             |
+
+`GROUNDING.md` is also served to AI apps through the Vincentt connector, one topic per `##`
+heading; `scripts/check-guide-topics.mjs` keeps those headings as they are. When the SDK pin moves,
+read the SDK's `MIGRATION.md` and bring `GROUNDING.md` along in the same pull request: new parts go
+into its table of versions, into "SDK import doors" and into the pattern they make simpler.
 
 ## Develop
 

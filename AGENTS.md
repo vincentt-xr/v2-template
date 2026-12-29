@@ -578,15 +578,21 @@ requires it, and know why).
 - **`src/main.tsx`** — the mount.
 - **`src/capture.ts`** — capture + share primitives (`usePhotoCapture`,
   `useVideoCapture`, `saveToDevice`, `shareMedia`).
-- **`src/overlay.tsx`** — HTML overlay primitives (`<Overlay>`, `<QRCode>`) for
-  pixel-sharp DOM UI over the canvas.
-- **`src/sprite.tsx`** — sprite-sheet animation (`useSpriteSheet`, `<SpriteSheet>`,
+- **`src/overlay.tsx`** — `<Overlay>` and `<QRCode>`, for a QR code over the canvas.
+- **`src/sprite.tsx`** — sprite sheets in the 3D scene (`useSpriteSheet`, `<SpriteSheet>`,
   `useInstancedSpriteUV`).
 - **`src/gesture.ts`** — gesture helpers (`useGestureHold`).
 - The build config (`esbuild.config.mjs`, `tsconfig*.json`).
 
 The helper APIs (`capture`, `overlay`, `sprite`, `gesture`) are documented in
 `GROUNDING.md` — import and use them, don't re-implement them.
+
+**Look in the SDK first.** Much of what a scene needs is a part of it that the person can also
+change in the editor: layers (`RenderGroup`), reactions (`Interaction`), movement (`motion`), filters
+(`PostEffects`), HTML buttons and forms (`PageLayer`), animated pictures (`ImageSequence`),
+particles (`Particles`), taking and sharing a photo from a tap (`useCapture`,
+`CaptureShareScreen`). The helpers above are for what these do not do; `GROUNDING.md` says which
+is for what.
 
 ## Storing visitor data
 
@@ -609,8 +615,8 @@ Path=/` and no `Domain`, for example
 There are **two** grounding files, and nothing merges them:
 
 - **`GROUNDING.md`** (repo root) documents this template's local helpers —
-  capture, overlay, sprite, gesture — plus project notes, patterns, a condensed
-  tracking summary and publishing.
+  capture, overlay, sprite, gesture — plus project notes, patterns that say which
+  part to use for what, a condensed tracking summary and publishing.
 - **`node_modules/@vincentt-xr/sdk/GROUNDING.md`** is the authoritative reference
   for every SDK component, hook, and prop (`<FaceTracker>`, `<HandTracker>`,
   `<TrackingAnchor>`, screen-space layout, `<ScreenText>`, `<Panel>`). It is much
@@ -623,21 +629,24 @@ it in `node_modules/@vincentt-xr/sdk/docs/`.
 Imports — the SDK is split into task-domain doors, and a symbol imported from the
 wrong one fails with "no exported member":
 
-- Core components and hooks come from **`@vincentt-xr/sdk`** — including the runtime
-  renderers (`Transform3D`, `MeshRenderer`), `SpriteAnimation`, and the capture
-  hooks (`useFrameCapture`, `useMediaRecorder`).
+- Core components and hooks come from **`@vincentt-xr/sdk`** — the scene (`RenderGroup`,
+  `Scenes`, `PostEffects`, `Interaction`, `PageLayer`), 3D and screen parts (`Model`,
+  `ScreenText`, `ScreenImage`, `ImageSequence`), and capture (`useCapture`, `useShare`).
 - **Trackers** (`FaceTracker`, `HandTracker`, `BodyTracker`, `GestureTracker`,
-  `GestureTrigger`, `TrackingAnchor`, `FaceMesh`, `Segmentation`) come from
-  **`@vincentt-xr/sdk/tracking`** — not core.
+  `GestureTrigger`, `GestureListener`, `TrackingAnchor`, `FaceMesh`, `Segmentation`) come
+  from **`@vincentt-xr/sdk/tracking`** — not core.
   The starting scene runs **face tracking only; hands are off by default**. To add
   hands, add `import { HandBoundingBox } from "./HandBoundingBox";` and
   `<HandBoundingBox />` to `src/Scene.tsx`. Add a tracker only when the scene needs it:
   each one adds its own model download (the hand model is ~7.8 MB) and its own wasm
   compile on the phone.
-- **Face deep config** (FaceMesh materials, retouch, head-binding) comes from
+- **What is on the face and the head** (makeup, eye colour, `FaceSwap`, `FaceLiquify`,
+  `HeadAttachment` for hats and glasses, `Earrings`) comes from
   **`@vincentt-xr/sdk/face-effects`**.
-- **Scene-object authoring state** (types, factories, store operations, render
-  groups) comes from **`@vincentt-xr/sdk/scene-object`**.
+- **Particles** come from **`@vincentt-xr/sdk/particles`**, and prompts with a 3D hint
+  (`HandInstruction`) from **`@vincentt-xr/sdk/instructions`**.
+- **Scene-object authoring state** (types, factories, store operations of an editor-like
+  app) comes from **`@vincentt-xr/sdk/scene-object`**.
 - The low-level XR context hooks (`useXRContext`, `useXRReady`, `useXRError`) come from
   **`@vincentt-xr/sdk/low-level`**.
 

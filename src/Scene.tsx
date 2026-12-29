@@ -10,19 +10,18 @@
 // runs --report-unused-disable-directives, which makes the unused directive
 // itself the error. Disabling at the config keeps the suppression true in both
 // states.
-import { ScreenSpaceUI, ScreenText } from "@vincentt-xr/sdk";
+import { RenderGroup, ScreenSpaceUI, ScreenText } from "@vincentt-xr/sdk";
 import { FaceTracker } from "@vincentt-xr/sdk/tracking";
 
 import { FooterHud } from "./FooterHud";
 import { settings } from "./settings";
-import { RenderGroup } from "./vincentt/RenderGroup";
 
 export const Scene = () => (
   <>
-    <RenderGroup name="3D Scene">
+    <RenderGroup name="3D Scene" type="3d">
       <FaceTracker />
     </RenderGroup>
-    <RenderGroup name="2D Foreground">
+    <RenderGroup name="2D Foreground" type="2d">
       <ScreenSpaceUI>
         {/* Placement stays an object in the tag: the editor reads Position, Size and Rotation only from here. */}
         <ScreenText
