@@ -305,8 +305,11 @@ write the app in this shape:
 4. **HTML UI uses Tailwind classes, written as literal `className` strings.** No CSS file and no
    inline `style` for anything a creator would change, and no class names built from variables.
    Use `text-[#hex]`-style values when the palette has no match.
-5. **Asset paths are plain strings** (`"/models/bomb.glb"`), in `settings` or at the loader,
-   never assembled from parts.
+5. **Asset paths are plain strings, never assembled from parts.** On a tag or at a loader the path is
+   the address in the app: `"/models/bomb.glb"`. In `settings.ts`, a field with a file `kind` holds
+   the file in the project: `"public/models/bomb.glb"`. The editor reads only that form there and shows
+   the other as "Made by code". The app takes `public` off where it uses it:
+   `src={settings.model.replace(/^public/, "")}`.
 
 6. **Texts and pictures are literals on the tag.** What decides whether the editor can change them:
    - `ScreenText`: `text` as a literal string, with no `lines` prop. Text from a variable, an
