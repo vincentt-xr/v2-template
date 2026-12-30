@@ -156,7 +156,11 @@ want. The platform is the product: the console page, the phone link, the publish
 address. A session that leaves the developer with a localhost address, or no
 address, has not started.
 
-**First, in this order, before anything else — every new session, not only the first:**
+**The person has the project open in Vincentt Editor** (`.vincentt/editor/pid` is there) **and asks for
+something?** Then begin with that: none of the steps below comes first, see "When the project is open in
+Vincentt Editor".
+
+**Otherwise first, in this order, before anything else — every new session, not only the first:**
 
 1. **Signed in?** `vincentt whoami`. If it fails, run `vincentt login`: it opens the
    browser, the developer signs in or creates the account there, and the command
@@ -230,7 +234,10 @@ after anything that could have moved you.
   non-zero; the script name stays so an old habit gets an answer.
 - **`pnpm typecheck`** — `tsc --noEmit`.
 - **`pnpm lint`** — lint the platform source with the template's ESLint rules.
-- **`pnpm test`** — run the platform and QA test suites.
+- **`pnpm test`** — tests of the app's shell ("What to leave alone"), not of a scene. After a change of
+  the scene, a script or the settings run `pnpm typecheck` and `pnpm lint`. Run this one only after a change
+  of the shell. In a project some of it fails without any mistake of yours: `src/qa.f13-g13-treeshake` needs a
+  `pnpm build` first, and `scripts/qa.f21.*` need the template's own repository and its first scene.
 - **`pnpm build`** — runs `vincentt build`: production bundle to `dist/`. Only a
   production build ever lands there; the dev server writes to `.dev/`. The build
   clears `dist/` only when every file in it is one it wrote on this machine; it
@@ -242,7 +249,8 @@ after anything that could have moved you.
 ### When the project is open in Vincentt Editor
 
 `.vincentt/editor/pid` is there while a person has this project open in the editor. Then the editor is your
-dev server and your eyes. Start none of your own, and ask it from the project's folder:
+dev server and your eyes. No sign-in and no test link comes first: do what the person asks. Start no
+server of your own, and ask the editor from the project's folder:
 
     sh .vincentt/editor/ask
 

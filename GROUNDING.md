@@ -366,8 +366,8 @@ in a new session; follow the linked sections when an answer is uncertain.
 7. **Cite a canonical precedent for nontrivial work.** Link a matching project
    under `Templates/Done` (not a historical experiment), explain the property
    being reused, and keep the new behavior scoped to the current template.
-8. **Run matching proof.** Always run `pnpm typecheck`, `pnpm lint`, `pnpm test`,
-   and `pnpm build`. Run the [mobile acceptance harness](docs/mobile-xr-acceptance.md)
+8. **Run matching proof.** Always run `pnpm typecheck` and `pnpm lint`; `pnpm test` after a
+   change of the app's shell (`AGENTS.md` says what it is and what fails in a project); `pnpm build` in a PR. Run the [mobile acceptance harness](docs/mobile-xr-acceptance.md)
    for camera, tracker, source, responsive-layout, touch, capture, or overlay
    changes. Include the exact result and any required device evidence in the PR.
 
