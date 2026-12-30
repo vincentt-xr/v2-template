@@ -239,6 +239,18 @@ after anything that could have moved you.
   `vincentt build --self-contained` bundles every package into the app, for
   hosting it anywhere.
 
+### When the project is open in Vincentt Editor
+
+`.vincentt/editor/pid` is there while a person has this project open in the editor. Then the editor is your
+dev server and your eyes. Start none of your own, and ask it from the project's folder:
+
+    sh .vincentt/editor/ask
+
+That prints what it can tell you: the layers and what is selected ("this one"), what is wrong with file and
+line, and pictures of the effect from its start with a test clip. Change the files as usual, then look, and
+open the pictures before you say it is done. Without the `pid` file, or in an older editor that has no
+`ask`, go on with the dev loop above.
+
 ## Page title and share preview
 
 The browser-tab title, the description and the Open Graph / Twitter share card
