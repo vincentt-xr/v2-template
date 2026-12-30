@@ -230,7 +230,10 @@ after anything that could have moved you.
   non-zero; the script name stays so an old habit gets an answer.
 - **`pnpm typecheck`** — `tsc --noEmit`.
 - **`pnpm lint`** — lint the platform source with the template's ESLint rules.
-- **`pnpm test`** — run the platform and QA test suites.
+- **`pnpm test`** — tests of the app's shell ("What to leave alone"), not of a scene. After a change of
+  the scene, a script or the settings run `pnpm typecheck` and `pnpm lint`. Run this one only after a change
+  of the shell. In a project some of it fails without any mistake of yours: `src/qa.f13-g13-treeshake` needs a
+  `pnpm build` first, and `scripts/qa.f21.*` need the template's own repository and its first scene.
 - **`pnpm build`** — runs `vincentt build`: production bundle to `dist/`. Only a
   production build ever lands there; the dev server writes to `.dev/`. The build
   clears `dist/` only when every file in it is one it wrote on this machine; it
